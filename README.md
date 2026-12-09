@@ -1,36 +1,52 @@
-# MarconiX — Free Spotify Alternative Powered by Live World Radio
+# MarconiX
 
-👉 **Try it live now:** https://macronix.ai.studio/
+MarconiX is a free Spotify-style music web app powered by live internet radio.
+It connects listeners to stations across 212 countries with no subscription,
+account, or credit card required.
 
-MarconiX is a free music streaming web app built to feel like Spotify, except instead of paid on-demand catalogs, it connects you to thousands of live internet radio stations across **212 countries** and tracks what song is playing on air in real time.
+Live site: https://macronix.ai.studio/
 
-No subscriptions, no credit card, no account required. Just open the link and start listening.
+## Features
 
-## Why I Built This
+- Search artists, songs, genres, countries, and radio stations.
+- See what is playing live and switch stations when a song ends.
+- Browse global and regional charts.
+- Save liked songs, followed artists, and playlists locally in the browser.
+- Explore a live radar of songs playing around the world.
+- Use a responsive dark interface on desktop and mobile.
 
-I wanted a clean, familiar Spotify-style player where you can click an artist (like Taylor Swift, Drake, Arijit Singh, Kishore Kumar, or BTS), see which live radio stations around the world are playing their songs **right now**, and jump straight in for free.
+## Run locally
 
-## What It Can Do
+Requirements: Node.js 20 or newer.
 
-- **Spotify-style interface** — Home, Search, Genres, Daily Mixes, a Now Playing sidebar, and a bottom playback bar.
-- **Live Artist Radio** — See which stations around the world are playing an artist's tracks right now.
-- **Smart song-end switching** — When a song finishes, automatically move to another station playing a new song by that artist, or stop when nothing new is live.
-- **Real-time song tracking** — Update song titles, finished tracks, and album artwork while listening.
-- **212 countries covered** — Browse global and regional stations across India, Europe, Asia, Australia, and every supported country.
-- **Global and regional charts** — Discover top artists and the most-listened stations by region.
-- **Personal library** — Like songs, follow artists, and build playlists saved locally in your browser.
-- **Live airwaves radar** — See songs currently playing across global stations in one feed.
+~~~bash
+npm install
+npm run dev
+~~~
 
-## How to Use It
+Open the local URL shown by Vite. For a production build:
 
-1. Open https://macronix.ai.studio/ in a desktop or mobile browser.
-2. Pick an artist, playlist, genre, or country, or search for a song, artist, or radio station.
-3. Hit play and let MarconiX track songs and switch stations automatically.
+~~~bash
+npm run build
+npm start
+~~~
 
-## Feedback and Bug Reports
+## Project structure
 
-This repository is the public home for the MarconiX web app. If you find a broken station, have a feature idea, or want a specific country or artist improved, open an Issue here.
+| Path | Purpose |
+|---|---|
+| src/ | React interface, player, radio catalog, and live tracking features. |
+| server.ts | Express server, radio discovery, relays, and API routes. |
+| public/ | Icons, manifest, and static assets. |
+| deploy-oracle-cloud.sh | Oracle Cloud setup and service deployment. |
+| README-ORACLE-CLOUD.txt | Short Oracle hosting guide. |
 
-## Oracle Cloud Deployment
+## Deployment
 
-See [README-ORACLE-CLOUD.txt](README-ORACLE-CLOUD.txt) for the 24/7 Oracle Cloud deployment steps.
+The application is designed to run continuously on Oracle Cloud. See
+README-ORACLE-CLOUD.txt for the Ubuntu setup, HTTPS option, firewall ports, and
+service log commands.
+
+## Feedback
+
+Open a GitHub issue for broken stations, missing countries, or feature requests.
