@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --rf-bg-frame: #000000;
+    --rf-surface: #121212;
+    --rf-card: #181818;
+    --rf-card-hover: #282828;
+    --rf-accent: #1db954;
+    --rf-accent-hover: #1ed760;
+    --rf-logo-green: #16c79a;
+    --rf-text-primary: #ffffff;
+    --rf-text-muted: #b3b3b3;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Authentic Spotify dark scrollbars */
+.rf-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.rf-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.rf-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rf-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+
+.rf-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.rf-scroll-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.rf-scroll-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Spotify-style volume range slider */
+input[type='range'].rf-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].rf-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #4d4d4d;
+}
+
+input[type='range'].rf-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+input[type='range'].rf-range:hover::-webkit-slider-thumb {
+  background: #1db954;
+  transform: scale(1.15);
+}
+
+input[type='range'].rf-range:focus-visible {
+  outline: 2px solid #1db954;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+input[type='range'].rf-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #4d4d4d;
+}
+
+input[type='range'].rf-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+/* Spotify animated playing equalizer bars */
+@keyframes rfEqBounce {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.rf-eq-bar {
+  transform-origin: bottom;
+  animation: rfEqBounce 0.85s ease-in-out infinite;
+}
+
+.rf-eq-bar:nth-child(2) {
+  animation-delay: 0.2s;
+  animation-duration: 0.7s;
+}
+
+.rf-eq-bar:nth-child(3) {
+  animation-delay: 0.42s;
+  animation-duration: 0.92s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-eq-bar {
+    animation: none;
+    transform: scaleY(0.75);
+  }
+}
